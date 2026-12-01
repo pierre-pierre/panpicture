@@ -60,7 +60,43 @@ h1 { margin: 0; font-size: 1.75rem; letter-spacing: -0.02em; }
 .drop:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
 .drop-title { font-weight: 600; font-size: 1.1rem; color: var(--accent); }
 .drop-hint { color: var(--muted); font-size: 0.9rem; }
-@media (pointer: coarse) { .drop-hint { display: none; } }
+/* Mobile : deux tuiles « Prendre une photo » / « Choisir une image » à la place de la zone de dépôt */
+.picker { display: none; }
+@media (pointer: coarse) {
+  .drop { display: none; }
+  .picker { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+}
+.pick {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0.5rem;
+  min-height: 7rem;
+  padding: 1rem 0.5rem;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.1s;
+}
+.pick:active { background: var(--border); }
+.pick:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pick input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.pick svg {
+  width: 32px;
+  height: 32px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
 .status { margin: 0; min-height: 1.5em; color: var(--muted); }
 .status.error { color: #c0392b; }

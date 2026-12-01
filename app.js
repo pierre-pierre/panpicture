@@ -1,7 +1,6 @@
 import { loadImage, process } from './pipeline.js';
 
 const $ = (id) => document.getElementById(id);
-const fileInput = $('file');
 const drop = $('drop');
 const statusEl = $('status');
 const previews = $('previews');
@@ -78,10 +77,12 @@ async function save() {
   download(resultBlob, resultName);
 }
 
-fileInput.addEventListener('change', () => {
-  handleFile(fileInput.files[0]);
-  fileInput.value = ''; // permet de re-sélectionner le même fichier
-});
+// Zone de dépôt (desktop) + tuiles « Prendre une photo » / « Choisir une image » (mobile)
+document.querySelectorAll('input[type=file]').forEach((input) =>
+  input.addEventListener('change', () => {
+    handleFile(input.files[0]);
+    input.value = ''; // permet de re-sélectionner le même fichier
+  }));
 saveBtn.addEventListener('click', save);
 
 // Glisser-déposer (desktop)
