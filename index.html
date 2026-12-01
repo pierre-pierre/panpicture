@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>panpicture</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>panpicture</h1>
+      <p class="tagline">Découpez, transformez, réassemblez. Tout reste sur votre appareil.</p>
+    </header>
+
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept="image/*">
+      <span class="drop-title">Choisir une image</span>
+      <span class="drop-hint">ou la glisser ici</span>
+    </label>
+
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+
+    <section class="previews" id="previews" hidden>
+      <figure>
+        <figcaption>Original</figcaption>
+        <div class="frame" id="original"></div>
+      </figure>
+      <figure>
+        <figcaption>Résultat</figcaption>
+        <div class="frame" id="result"></div>
+      </figure>
+    </section>
+
+    <button class="save" id="save" type="button" hidden>Enregistrer l'image</button>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
